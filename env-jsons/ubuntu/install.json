@@ -184,6 +184,315 @@
                     "--build-arg LOCALE=\"en_US.UTF-8\""
                 ]
             }
+        },
+        "ubuntu-wget-install-test": {
+            "basedOn": [
+                {
+                    "name": "ubuntu-wget-install",
+                    "tag": "latest",
+                    "precreate": true,
+                    "asAbstract": true
+                }
+            ],
+            "build": {
+                "run": {
+                    "after": [
+                        {
+                            "action": "remove",
+                            "value": "(source \"./env-scripts/not-by-wrap-name/backups/make.sh\" && main \"$(./envs.sh get name image ubuntu-wget-install)\")",
+                            "basedOnScope": "ubuntu-wget-install"
+                        }
+                    ]
+                }
+            },
+            "run": {
+                "entrypoint": {
+                    "tool": "bash",
+                    "args": [
+                        "-c"
+                    ],
+                    "commands": [
+                        "(wget --version)"
+                    ]
+                }
+            }
+        },
+        "ubuntu-expect-install-test": {
+            "basedOn": [
+                {
+                    "name": "ubuntu-expect-install",
+                    "tag": "latest",
+                    "precreate": true,
+                    "asAbstract": true
+                }
+            ],
+            "build": {
+                "run": {
+                    "after": [
+                        {
+                            "action": "remove",
+                            "value": "(source \"./env-scripts/not-by-wrap-name/backups/make.sh\" && main \"$(./envs.sh get name image ubuntu-expect-install)\")",
+                            "basedOnScope": "ubuntu-expect-install"
+                        }
+                    ]
+                }
+            },
+            "run": {
+                "entrypoint": {
+                    "tool": "bash",
+                    "args": [
+                        "-c"
+                    ],
+                    "commands": [
+                        "(expect -v)"
+                    ]
+                }
+            }
+        },
+        "ubuntu-jq-install-test": {
+            "basedOn": [
+                {
+                    "name": "ubuntu-jq-install",
+                    "tag": "latest",
+                    "precreate": true,
+                    "asAbstract": true
+                }
+            ],
+            "build": {
+                "run": {
+                    "after": [
+                        {
+                            "action": "remove",
+                            "value": "(source \"./env-scripts/not-by-wrap-name/backups/make.sh\" && main \"$(./envs.sh get name image ubuntu-jq-install)\")",
+                            "basedOnScope": "ubuntu-jq-install"
+                        }
+                    ]
+                }
+            },
+            "run": {
+                "entrypoint": {
+                    "tool": "bash",
+                    "args": [
+                        "-c"
+                    ],
+                    "commands": [
+                        "(jq --version)"
+                    ]
+                }
+            }
+        },
+        "ubuntu-gnupg-install-test": {
+            "basedOn": [
+                {
+                    "name": "ubuntu-gnupg-install",
+                    "tag": "latest",
+                    "precreate": true,
+                    "asAbstract": true
+                }
+            ],
+            "build": {
+                "run": {
+                    "after": [
+                        {
+                            "action": "remove",
+                            "value": "(source \"./env-scripts/not-by-wrap-name/backups/make.sh\" && main \"$(./envs.sh get name image ubuntu-gnupg-install)\")",
+                            "basedOnScope": "ubuntu-gnupg-install"
+                        }
+                    ]
+                }
+            },
+            "run": {
+                "entrypoint": {
+                    "tool": "bash",
+                    "args": [
+                        "-c"
+                    ],
+                    "commands": [
+                        "(gpg --version)"
+                    ]
+                }
+            }
+        },
+        "ubuntu-iproute2-install-test": {
+            "basedOn": [
+                {
+                    "name": "ubuntu-iproute2-install",
+                    "tag": "latest",
+                    "precreate": true,
+                    "asAbstract": true
+                }
+            ],
+            "build": {
+                "run": {
+                    "after": [
+                        {
+                            "action": "remove",
+                            "value": "(source \"./env-scripts/not-by-wrap-name/backups/make.sh\" && main \"$(./envs.sh get name image ubuntu-iproute2-install)\")",
+                            "basedOnScope": "ubuntu-iproute2-install"
+                        }
+                    ]
+                }
+            },
+            "run": {
+                "entrypoint": {
+                    "tool": "bash",
+                    "args": [
+                        "-c"
+                    ],
+                    "commands": [
+                        "(ip -V)"
+                    ]
+                }
+            }
+        },
+        "ubuntu-iptables-install-test": {
+            "basedOn": [
+                {
+                    "name": "ubuntu-iptables-install",
+                    "tag": "latest",
+                    "precreate": true,
+                    "asAbstract": true
+                }
+            ],
+            "build": {
+                "run": {
+                    "after": [
+                        {
+                            "action": "remove",
+                            "value": "(source \"./env-scripts/not-by-wrap-name/backups/make.sh\" && main \"$(./envs.sh get name image ubuntu-iptables-install)\")",
+                            "basedOnScope": "ubuntu-iptables-install"
+                        }
+                    ]
+                }
+            },
+            "run": {
+                "entrypoint": {
+                    "tool": "bash",
+                    "args": [
+                        "-c"
+                    ],
+                    "commands": [
+                        "(iptables --version)"
+                    ]
+                }
+            }
+        },
+        "ubuntu-ca-certificates-install-test": {
+            "basedOn": [
+                {
+                    "name": "ubuntu-ca-certificates-install",
+                    "tag": "latest",
+                    "precreate": true,
+                    "asAbstract": true
+                }
+            ],
+            "build": {
+                "run": {
+                    "after": [
+                        {
+                            "action": "remove",
+                            "value": "(source \"./env-scripts/not-by-wrap-name/backups/make.sh\" && main \"$(./envs.sh get name image ubuntu-ca-certificates-install)\")",
+                            "basedOnScope": "ubuntu-ca-certificates-install"
+                        }
+                    ]
+                }
+            },
+            "run": {
+                "entrypoint": {
+                    "tool": "bash",
+                    "args": [
+                        "-c"
+                    ],
+                    "commands": [
+                        "(update-ca-certificates)"
+                    ]
+                }
+            }
+        },
+        "ubuntu-curl-install-test": {
+            "basedOn": [
+                {
+                    "name": "ubuntu-curl-install",
+                    "tag": "latest",
+                    "precreate": true,
+                    "asAbstract": true
+                }
+            ],
+            "build": {
+                "run": {
+                    "after": [
+                        {
+                            "action": "remove",
+                            "value": "(source \"./env-scripts/not-by-wrap-name/backups/make.sh\" && main \"$(./envs.sh get name image ubuntu-curl-install)\")",
+                            "basedOnScope": "ubuntu-curl-install"
+                        }
+                    ]
+                }
+            },
+            "run": {
+                "entrypoint": {
+                    "tool": "bash",
+                    "args": [
+                        "-c"
+                    ],
+                    "commands": [
+                        "(curl --version)"
+                    ]
+                }
+            }
+        },
+        "ubuntu-locales-install-test": {
+            "basedOn": [
+                {
+                    "name": "ubuntu-locales-install",
+                    "tag": "latest",
+                    "precreate": true,
+                    "asAbstract": true
+                }
+            ],
+            "build": {
+                "run": {
+                    "after": [
+                        {
+                            "action": "remove",
+                            "value": "(source \"./env-scripts/not-by-wrap-name/backups/make.sh\" && main \"$(./envs.sh get name image ubuntu-locales-install)\")",
+                            "basedOnScope": "ubuntu-locales-install"
+                        }
+                    ]
+                }
+            },
+            "run": {
+                "entrypoint": {
+                    "tool": "bash",
+                    "args": [
+                        "-c"
+                    ],
+                    "commands": [
+                        "(locale -a)"
+                    ]
+                }
+            }
+        },
+        "ubuntu-locales-gen-test": {
+            "basedOn": [
+                {
+                    "name": "ubuntu-locales-gen",
+                    "tag": "latest",
+                    "precreate": true,
+                    "asAbstract": true
+                }
+            ],
+            "run": {
+                "entrypoint": {
+                    "tool": "bash",
+                    "args": [
+                        "-c"
+                    ],
+                    "commands": [
+                        "(locale -a | grep en_US)"
+                    ]
+                }
+            }
         }
     }
 }

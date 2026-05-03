@@ -20,6 +20,9 @@ function main() {
     ln -sf "../$current_dir/env-jsons/ubuntu" "../../env-jsons/ubuntu"
     [ $? -ne 0 ] && exit 1
 
+    ln -sf "../$current_dir/tests/ubuntu" "../../tests/ubuntu"
+    [ $? -ne 0 ] && exit 1
+
     mktemp_file=$(mktemp)
     [ $? -ne 0 ] && exit 1
 

@@ -24,6 +24,16 @@ git submodule add https://github.com/RomaTk/docker-wraps-ubuntu-module.git modul
     - `ubuntu-curl-install`
     - `ubuntu-locales-install`
     - `ubuntu-locales-gen`
+    - `ubuntu-wget-install-test` - only for testing porposes
+    - `ubuntu-expect-install-test` - only for testing porposes
+    - `ubuntu-jq-install-test` - only for testing porposes
+    - `ubuntu-gnupg-install-test` - only for testing porposes
+    - `ubuntu-iproute2-install-test` - only for testing porposes
+    - `ubuntu-iptables-install-test` - only for testing porposes
+    - `ubuntu-ca-certificates-install-test` - only for testing porposes
+    - `ubuntu-curl-install-test` - only for testing porposes
+    - `ubuntu-locales-install-test` - only for testing porposes
+    - `ubuntu-locales-gen-test` - only for testing porposes
 
 ## Requirements
 
