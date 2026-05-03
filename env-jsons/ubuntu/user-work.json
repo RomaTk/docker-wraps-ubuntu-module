@@ -10,6 +10,30 @@
             "build": {
                 "context": "./dockers/ubuntu/user-work"
             }
+        },
+        "ubuntu-user-work-test": {
+            "basedOn": [
+                {
+                    "name": "ubuntu-user-work",
+                    "tag": "latest",
+                    "precreate": true
+                }
+            ],
+            "dockerfile": "./tests/ubuntu/user-work/Dockerfile",
+            "build": {
+                "context": "./tests/ubuntu/user-work"
+            },
+            "run": {
+                "entrypoint": {
+                    "tool": "bash",
+                    "args": [
+                        "-c"
+                    ],
+                    "commands": [
+                        "(/working-env/ubuntu/user-work-test/test.sh)"
+                    ]
+                }
+            }
         }
     }
 }

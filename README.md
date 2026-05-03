@@ -13,6 +13,7 @@ git submodule add https://github.com/RomaTk/docker-wraps-ubuntu-module.git modul
     - `ubuntu-with-latest-packages` -> This wrap will allow to update packages in the ubuntu image.
 - [File - user-work.json](./env-jsons/ubuntu/user-work.json)
     - `ubuntu-user-work` -> [ubuntu-user-work](./dockers/ubuntu/user-work/README.md)
+    - `ubuntu-user-work-test` -> only for testing porposes
 - [File - install.json](./env-jsons/ubuntu/install.json)
     - `ubuntu-wget-install`
     - `ubuntu-expect-install`
