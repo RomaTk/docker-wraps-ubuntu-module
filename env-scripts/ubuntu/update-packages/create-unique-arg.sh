@@ -9,7 +9,7 @@ function main {
     local image_id
     local layers
     local last_layer_of_parent
-    local first_layer_of_image
+    local is_layer_present
 
     local exit_code
     local local_tags
@@ -36,10 +36,10 @@ function main {
         layers=$(getLayersOfSomeImage "$image_id")
         [ $? -ne 0 ] && exit 1
 
-        first_layer_of_image=$(echo "$layers" | jq -r '.[0]')
+        is_layer_present=$(echo "$layers" | jq --arg l "$last_layer_of_parent" 'index($l) != null')
         [ $? -ne 0 ] && exit 1
 
-        if [[ "$first_layer_of_image" == "$last_layer_of_parent" ]]; then
+        if [[ "$is_layer_present" == "true" ]]; then
             echo ""
             exit 0
         fi
